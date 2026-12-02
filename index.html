@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#c8282e">
+<title>香和・和寓學苑</title>
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<meta name="description" content="冬山香和路新成屋，三房雙衛，780 萬起，華德福學區，可立即入住。滑一滑，看看在這裡過一天的樣子。">
+<meta property="og:title" content="今年聖誕，在自己家過。｜香和・和寓學苑">
+<meta property="og:description" content="冬山新成屋三房雙衛，780 萬起，華德福學區，可立即入住。">
+<meta property="og:image" content="https://friendly-kulfi-9cd7a5.netlify.app/thumb.jpg">
+<meta property="og:url" content="https://friendly-kulfi-9cd7a5.netlify.app/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, quiet and warm: a family's first Christmas in a new home, never a sales sheet
+   IDEA a day in the home, told hour by hour like a house diary; the price appears last as "which one is yours"
+   PICTURE full-bleed real photos per hour, each with an original/AI-staged toggle (original always shown)
+   COLOUR warm white ground, pine green ink and fields, wood brown support, one gold accent for lights and prices
+   TYPE Noto Serif TC for headings, Noto Sans TC for text
+   LAYOUT hero photo full-bleed with title in its lower corner; hour scenes alternate photo/text; finder = inputs beside live result; sticky contact bar on phones */
+:root{color-scheme:light dark;--bg:light-dark(#fffaf2,#1a1412);--card:light-dark(#fff,#261c18);--ink:light-dark(#2a1d17,#f3e9dd);--soft:light-dark(#6e5a4c,#c2b1a2);--red:light-dark(#c8282e,#e4484e);--band:light-dark(#fbe9cc,#2b201a);--wood:light-dark(#8a5d38,#d3a06e);--gold:#d4a248;--line:light-dark(#efdcc0,#3d2e26)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;-webkit-text-size-adjust:100%;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:"Noto Serif TC",serif;line-height:1.15;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h2{font-size:clamp(26px,4vw,40px)}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+button{font:inherit;cursor:pointer}
+.hero{position:relative;min-height:min(92svh,860px);display:grid;align-items:end;color:#fff;overflow:hidden;background:#2a1a14}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,16,10,.05) 40%,rgba(50,18,12,.78))}
+#snow{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+#snow i{position:absolute;top:-12px;border-radius:50%;background:#fff;opacity:.92;box-shadow:0 0 3px rgba(0,0,0,.25);will-change:transform;animation:fall linear infinite}
+@keyframes fall{0%{transform:translate3d(0,0,0)}50%{transform:translate3d(var(--dx),calc(var(--fall)*.5),0)}100%{transform:translate3d(0,var(--fall),0)}}
+.hero .in{position:relative;z-index:2;padding:0 max(5vw,16px) clamp(28px,6vw,72px);max-width:1180px;margin:0 auto;width:100%}
+.hero h1{font-size:clamp(36px,6.4vw,72px)}
+.hero .tags{margin:0 0 18px}
+.hero p{font-size:clamp(17px,2vw,20px);margin:14px 0 14px;max-width:34em;opacity:.95}
+.tag{display:inline-block;font-size:13px;padding:3px 10px;border-radius:99px;background:rgba(15,15,15,.72);margin:0 6px 8px 0}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:99px;border:0;background:var(--red);color:#fff;font-weight:700;text-decoration:none;box-shadow:0 4px 0 color-mix(in srgb,var(--red) 70%,#000)}
+.btn.ghost{box-shadow:inset 0 0 0 1.5px currentColor}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.scene{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;margin-bottom:clamp(48px,7vw,96px)}
+.scene:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
+.scene:nth-child(even) .phw{order:2}
+.hour{font-family:"Noto Serif TC",serif;font-size:clamp(40px,6vw,64px);color:var(--red);line-height:1}
+.scene h3{font-size:clamp(22px,2.6vw,30px);margin:10px 0 12px}
+.scene p{color:var(--soft);margin:0 0 10px}
+.ph{position:relative;border-radius:14px;overflow:hidden;background:var(--line);aspect-ratio:4/3}
+.ph img{width:100%;height:100%;object-fit:cover;transition:opacity .4s}
+.gal{-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.ph .st{position:absolute;inset:0;opacity:0}
+.ph.full .st{opacity:1}
+.ph .parts{position:absolute;inset:0;pointer-events:none}
+.ph .parts img{position:absolute;width:auto;height:auto;object-fit:fill;opacity:0;transition:none;transform-origin:50% 100%}
+.ph.on .parts img{opacity:1}
+.ph.anim .parts img{animation:pop .95s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes pop{0%{opacity:0;transform:translateY(22%) scale(.55)}50%{opacity:1;transform:translateY(-26%) scale(1.14)}68%{transform:translateY(0) scale(.97) rotate(-5deg)}84%{transform:rotate(4deg)}100%{opacity:1;transform:none}}
+.ph.on::after{content:'AI 佈置示意・實際交屋不含家具裝飾';position:absolute;right:10px;top:10px;font-size:13px;background:rgba(255,255,255,.92);color:#1f2a23;padding:3px 10px;border-radius:99px}
+.sw{display:flex;gap:4px;margin-top:10px;background:var(--card);border:1px solid var(--line);padding:4px;border-radius:99px}
+.sw button{flex:1;border:0;border-radius:99px;padding:6px 14px;min-height:42px;background:transparent;color:var(--soft);font-size:15px}
+.sw button[aria-pressed=true]{background:var(--red);color:#fff;font-weight:700}
+.sw button:disabled{opacity:.55;cursor:default}
+.note{position:absolute;right:12px;top:12px;font-size:13px;background:rgba(255,255,255,.9);color:#1f2a23;padding:3px 10px;border-radius:99px}
+.lights{position:absolute;left:0;right:0;top:0;height:46px;z-index:2;pointer-events:none}
+.lights circle{animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.35}}
+.facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:15px}
+.facts b{color:var(--ink)}
+.pine{background:linear-gradient(180deg,var(--band),color-mix(in srgb,var(--band) 70%,var(--bg)));color:var(--ink)}
+.pine h2{color:var(--red)}
+.pine .soft{color:var(--soft)}
+.find{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-top:28px}
+.ctl{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 6px 20px rgba(140,90,30,.08)}
+.ctl label{display:block;font-size:14px;margin:14px 0 6px;color:var(--soft)}
+.ctl label:first-child{margin-top:0}
+.ctl output{float:right;font-weight:700;color:var(--red);white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--red);height:32px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{flex:1 1 auto;min-height:42px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--red);color:#fff;font-weight:700;border-color:var(--red)}
+select,.num{font:16px inherit;font-family:inherit;min-height:44px;width:100%;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px}
+.res{display:grid;gap:12px;align-content:start}
+.unit{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 16px;align-items:center;text-align:left;width:100%;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.unit.top{box-shadow:0 0 0 3px var(--red);border-color:var(--red)}
+.unit .nm{font-family:"Noto Serif TC",serif;font-size:26px;font-weight:700;color:var(--red)}
+.unit .meta{font-size:14px;color:var(--soft)}
+.unit .pr{font-size:24px;font-weight:700;white-space:nowrap;text-align:right}
+.unit .pr small{display:block;font-size:13px;font-weight:400;color:var(--soft)}
+.pick{font-size:13px;background:var(--red);color:#fff;border-radius:99px;padding:1px 9px;margin-left:6px;vertical-align:middle;font-family:inherit}
+.fl{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.fl summary{list-style:none;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 18px;min-height:64px;cursor:pointer}
+.fl summary::-webkit-details-marker{display:none}
+.fn{font-family:"Noto Serif TC",serif;font-size:28px;font-weight:700;color:var(--red);white-space:nowrap}
+.fi{font-weight:700}.fi small{font-weight:400;color:var(--soft);font-size:14px}
+.chev{width:12px;height:12px;border-right:2.5px solid var(--red);border-bottom:2.5px solid var(--red);transform:rotate(45deg);transition:transform .25s;margin-right:4px}
+.fl[open] .chev{transform:rotate(-135deg)}
+.fl.none .fn{color:var(--soft)}
+.fu{display:grid;gap:10px;padding:0 12px 12px}
+.fu .unit{background:var(--bg)}
+.fnote{font-size:13px;color:var(--soft);margin:2px 6px}
+.empty{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+dialog{border:0;border-radius:18px;padding:0;width:min(920px,94vw);max-height:92svh;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(40,16,10,.7)}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--card);z-index:1}
+.x{border:0;background:var(--line);color:var(--ink);width:44px;height:44px;border-radius:99px;font-size:22px}
+.db{padding:20px}
+.gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:12px}
+.gal img{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
+.galnav{display:flex;justify-content:space-between;align-items:center;margin:8px 0 18px;font-size:14px;color:var(--soft)}
+.galnav button{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:99px;min-width:44px;min-height:40px}
+.spec{width:100%;border-collapse:collapse;font-size:15px}
+.spec td{padding:8px 4px;border-bottom:1px solid var(--line)}
+.spec td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.plan{background:#fff;border-radius:12px;padding:8px}
+.pay{margin-top:14px;padding:14px;border-radius:12px;background:color-mix(in srgb,var(--gold) 18%,transparent)}
+.pay b{color:var(--red)}
+.pay b{font-size:24px}
+.agent{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}
+.pp{display:flex;align-items:center;gap:14px;margin:10px 0}.pp img{width:88px;height:110px;border-radius:12px;object-fit:cover;object-position:top;flex:none;background:#fff;box-shadow:0 0 0 2px var(--gold)}.agent .nm small{font-size:15px;color:var(--soft);font-family:inherit}
+.agent .nm{font-family:"Noto Serif TC",serif;font-size:clamp(26px,3vw,34px)}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.phone{font-size:20px;font-weight:700;white-space:nowrap}
+footer{font-size:13px;color:var(--soft);padding:28px max(5vw,16px) 96px;max-width:1180px;margin:0 auto}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;display:none;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(120,70,20,.12)}
+.bar .btn.ghost{color:var(--red);background:var(--card)}
+.bar a,.bar button.btn{justify-content:center;min-height:46px}
+.bar{align-items:center}
+#team{position:fixed;inset:0;z-index:9;background:var(--bg);overflow:auto;display:none}
+#team.open{display:block}
+.tlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:20px}
+.tbtn{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:60px;padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-align:left}
+.tbtn b{font-size:18px}
+.tbtn span{font-size:13px;color:var(--soft);white-space:nowrap}
+.tbtn.ok{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+.tw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:28px;align-items:start}
+.tintro p{color:var(--soft)}
+.steps{padding-left:1.3em;margin:14px 0 20px}.steps li{margin:6px 0}
+.tshot{width:100%;border-radius:14px;box-shadow:0 10px 30px rgba(120,60,20,.18)}
+.tbtn .tph{display:flex;flex:none}.tbtn .tph img{width:44px;height:55px;border-radius:8px;object-fit:cover;object-position:top;margin-right:-10px;border:2px solid var(--card)}
+.tbtn b{flex:1;margin-left:14px;word-break:keep-all;line-height:1.35}
+.tbtn>span:last-child{flex:none}
+@media(max-width:760px){.tw{grid-template-columns:minmax(0,1fr)}.tshot{max-width:320px;margin:0 auto}}
+#tmsgt{width:100%;font:15px/1.6 inherit;font-family:inherit;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);resize:vertical}
+.unit .more{grid-column:1/-1;justify-self:end;font-size:14px;font-weight:700;color:var(--red);background:color-mix(in srgb,var(--red) 9%,transparent);padding:4px 12px;border-radius:99px}
+.bwho{display:flex;align-items:center;gap:8px;border:0;background:none;color:var(--ink);text-align:left;padding:0;font-size:13px;line-height:1.3;flex:1 1 auto;min-width:0}
+.bwho img{width:40px;height:50px;border-radius:8px;object-fit:cover;object-position:top;flex:none}
+.bwho b{font-size:15px}
+.bar .btn{flex:0 0 auto;padding:0 16px}
+.cp{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.cp img{width:72px;height:90px;border-radius:10px;object-fit:cover;object-position:top;flex:none}
+.cp small{color:var(--soft)}
+.cnum{font-size:26px;font-weight:700;color:var(--red);user-select:all;-webkit-user-select:all;white-space:nowrap}
+.cnum2{font-size:18px;font-weight:700;user-select:all}
+.cact{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}
+#lineg{position:fixed;inset:0;z-index:30;background:rgba(255,246,230,.97);display:grid;place-items:center;padding:20px;overflow:auto}
+#lineg[hidden]{display:none}
+.lgbox{max-width:360px;width:100%;text-align:center}
+.lgbox img{width:62%;margin:0 auto 14px;border-radius:12px;box-shadow:0 10px 28px rgba(120,60,20,.2)}
+.lgbox h2{color:var(--red);margin-bottom:6px}
+.lgbox p{color:var(--soft);margin:6px 0 16px}
+.lgbox .btn{width:100%;justify-content:center;min-height:56px;font-size:20px}
+.lgh{font-size:14px}
+.lgs{border:0;background:none;color:var(--soft);text-decoration:underline;font-size:15px;min-height:44px}
+#mus{position:fixed;right:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:6;display:flex;align-items:center;gap:6px;min-height:40px;padding:0 14px 0 10px;border-radius:99px;border:0;background:rgba(255,255,255,.92);color:var(--red);font-weight:700;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+#mus .mi{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font-size:15px}
+#mus[aria-pressed=true] .mi{animation:spin 3s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#mus[aria-pressed=true] .mi{animation:none}}
+#door{position:fixed;inset:0;z-index:25;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,#fff6e6 0%,#fbe3c4 60%,#f3cfa3 100%);transition:opacity .6s}
+#door[hidden]{display:none}
+#door.bye{opacity:0;pointer-events:none}
+.gw{position:relative;display:grid;justify-items:center;text-align:center;padding:20px}
+.g1{font-family:"Noto Serif TC",serif;font-size:26px;font-weight:700;color:#b3202a;margin:0 0 8px}
+.g2{color:#8a5a1c;font-size:14px;margin:6px 0 0}
+#doorb{display:grid;justify-items:center;border:0;background:none;padding:0;cursor:pointer}
+#doorb svg{overflow:visible;animation:wig 2.2s ease-in-out infinite;transform-origin:50% 95%}
+@keyframes wig{0%,70%,100%{transform:rotate(0)}76%{transform:rotate(-6deg)}82%{transform:rotate(5deg)}88%{transform:rotate(-3deg)}94%{transform:rotate(2deg)}}
+.gt{margin-top:6px;background:#c8282e;color:#fff;font-weight:700;font-size:20px;padding:12px 28px;border-radius:99px;box-shadow:0 5px 0 #8e1b22}
+.lid{transition:transform .7s cubic-bezier(.3,1.4,.5,1),opacity .7s .3s;transform-origin:110px 80px}
+#door.open #doorb svg{animation:none}
+#door.open .lid{transform:translate(70px,-150px) rotate(35deg);opacity:0}
+.box{transition:transform .5s .35s ease-in,opacity .4s .4s;transform-origin:110px 150px}
+#door.open .box{transform:scale(.4) translateY(60px);opacity:0}
+.gsh{transition:opacity .4s .4s}#door.open .gsh{opacity:0}
+.gw::before{content:"";position:absolute;left:50%;top:45%;width:20px;height:20px;margin:-10px;border-radius:50%;background:radial-gradient(circle,#fff 0%,rgba(255,236,190,.9) 35%,rgba(255,220,150,0) 70%);transform:scale(0);opacity:0;pointer-events:none}
+#door.open .gw::before{animation:glow 1.1s ease-out .15s forwards}
+@keyframes glow{40%{opacity:1;transform:scale(18)}100%{opacity:.0;transform:scale(30)}}
+#door.open .gt,#door.open .g1,#door.open .g2{opacity:0;transition:opacity .3s}
+.cf{position:absolute;left:50%;top:45%;width:0;height:0}
+.cf i{position:absolute;width:10px;height:16px;border-radius:2px;opacity:0;z-index:2}
+#door.open .cf i{animation:burst 1.3s cubic-bezier(.15,.7,.3,1) forwards;animation-delay:var(--dl)}
+@keyframes burst{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r))}}
+.gw2{position:absolute;inset:0;display:grid;place-content:center;gap:6px;opacity:0;transform:scale(.8);transition:opacity .5s .7s,transform .6s .7s cubic-bezier(.3,1.5,.5,1);pointer-events:none;z-index:3}
+.gw2 b{font-family:"Noto Serif TC",serif;font-size:44px;color:#b3202a}.gw2 span{color:#5a3a22;font-size:18px}
+#door.open .gw2{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){#doorb svg{animation:none}}
+.km{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:1009/808;background:#eef0ec}
+.km img,.km svg{position:absolute;inset:0;width:100%;height:100%}
+.kmc{position:absolute;right:6px;bottom:4px;font-size:11px;color:#555;background:rgba(255,255,255,.8);padding:0 5px;border-radius:4px}
+.kml{animation:kmdraw 1.6s linear forwards}@keyframes kmdraw{to{stroke-dashoffset:0}}
+.kmr{opacity:0;transform-box:fill-box;transform-origin:center;animation:kmring .5s 1.45s ease-out forwards}@keyframes kmring{from{opacity:0;transform:scale(1.8)}to{opacity:1;transform:scale(1)}}
+.kmt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:10px;background:var(--card);border:1px solid var(--line);padding:4px;border-radius:16px}
+.kmt button{border:0;border-radius:12px;min-height:46px;background:transparent;color:var(--soft);font-size:14px;padding:4px 2px;line-height:1.25}
+.kmt button small{font-size:12px;opacity:.85}
+.kmt button[aria-pressed=true]{background:var(--red);color:#fff;font-weight:700}
+.kmi{display:grid;gap:6px;margin:4px 0 10px}.kmi div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}.kmi b{display:block;color:var(--red)}.kmi span{font-size:15px}
+@media(prefers-reduced-motion:reduce){.kml{animation:none;stroke-dashoffset:0}.kmr{animation:none;opacity:1}}
+.km{cursor:zoom-in}
+.kmz{position:absolute;left:8px;top:8px;font-size:13px;font-weight:700;background:rgba(255,255,255,.92);color:var(--red);padding:3px 10px;border-radius:99px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+#kmzd{width:100vw;max-width:100vw;height:100svh;max-height:100svh;margin:0;border-radius:0;padding:0}
+.kmzw{overflow:auto;height:calc(100% - 77px);-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:#eef0ec}
+.kmin{display:flex;min-width:100%;min-height:100%}
+.kmin>.km{margin:auto;flex:none}
+.kmzw .km{width:var(--w,100vw);max-width:none;border-radius:0;cursor:grab}
+.kmzw .kmz{display:none}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#8e1b22;color:#fff;padding:10px 18px;border-radius:99px;z-index:20;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.show{opacity:1}
+@media(max-width:760px){.hero{min-height:78svh}.hero .in{padding-bottom:28px}.scene{gap:14px;margin-bottom:44px}.hour{font-size:40px}.ph{border-radius:12px}.ctl{padding:16px}.acts .btn{flex:1 1 100%;justify-content:center}dialog{width:100vw;max-width:100vw;max-height:94svh;margin:auto 0 0;border-radius:18px 18px 0 0}.db{padding:14px}footer{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}.scene,.scene:nth-child(even){grid-template-columns:minmax(0,1fr)}.scene:nth-child(even) .phw{order:0}.find,.two,.agent{grid-template-columns:minmax(0,1fr)}.bar{display:flex}.unit{grid-template-columns:auto minmax(0,1fr)}.unit .pr{grid-column:1/-1;text-align:left;display:flex;align-items:baseline;gap:10px}.unit .pr small{display:inline}}
+@media(prefers-reduced-motion:reduce){.ph.anim .parts img{animation:none}html{scroll-behavior:auto}.lights circle{animation:none}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <img src="img/hero.jpg" fetchpriority="high" alt="香和・和寓學苑建築外觀實景">
+  <div id="snow" aria-hidden="true"></div>
+  <div class="in">
+    <h1>今年聖誕，<br>在自己家過。</h1>
+    <p>冬山鄉香和路 72 巷，香和・和寓學苑。往下滑，陪一家人在這裡過一天。</p>
+    <div class="tags"><span class="tag">新成屋・可立即入住</span><span class="tag">三房兩廳雙衛</span><span class="tag">華德福學區</span></div>
+    <button class="btn" data-go="day">看看一天怎麼過</button>
+  </div>
+</header>
+
+<main>
+<section class="band" id="day"><div class="wrap" id="scenes"></div></section>
+
+<section class="band pine" id="find"><div class="wrap">
+  <h2>你家，是哪一間？</h2>
+  <p class="soft">8 戶都是三房雙衛，差在樓層、坪數和車位。說說你的需求，幫你挑。</p>
+  <div class="find">
+    <div class="ctl">
+      <label for="bud">總價預算 <output id="budo"></output></label>
+      <input type="range" id="bud" min="780" max="1100" step="10" value="1000">
+      <label>車位</label>
+      <div class="seg" id="park">
+        <button data-v="any" aria-pressed="true">都可以</button>
+        <button data-v="buy" aria-pressed="false">要買車位</button>
+        <button data-v="rent" aria-pressed="false">租車位就好</button>
+      </div>
+      <label for="loan">貸款成數</label>
+      <select id="loan"><option value="0.7">七成</option><option value="0.75" selected>七五成</option><option value="0.8">八成</option></select>
+      <label for="rate">房貸利率（%）</label>
+      <input class="num" id="rate" type="number" inputmode="decimal" step="0.05" min="0.5" max="6" value="2.5">
+      <label for="yrs">貸款年限</label>
+      <select id="yrs"><option>20</option><option selected>30</option><option>40</option></select>
+    </div>
+    <div class="res" id="res" aria-live="polite"></div>
+  </div>
+  <p class="soft" style="font-size:13px;margin-top:18px">月付為本息平均攤還試算，僅供參考；實際成數、利率與年限依銀行核貸為準。預設利率 2.5% 參考公股行庫一般首購房貸起跳利率。</p>
+</div></section>
+
+<section class="band" id="contact"><div class="wrap agent">
+  <div>
+    <p style="margin:0;color:var(--soft)">想來現場看看陽光怎麼照進來？</p>
+    <div id="aname"></div>
+    <div class="phone" id="aphone"></div><div id="alid" style="color:var(--soft)"></div>
+  </div>
+  <div class="acts" id="aacts"></div>
+</div></section>
+</main>
+
+<footer>
+  <b>永慶不動產 羅東轉運光榮加盟店</b><br>
+  經紀業：紘鼎房屋企業社（經紀業特許字號 府地籍字第1010085447號）<br>
+  經紀人：邱惠蓮 (97)宜字第00145號<br>
+  <span id="certs"></span><br><br>
+  照片皆為實景拍攝。標示「AI 佈置示意」者為虛擬佈置，僅供想像空間使用，交屋不含家具與裝飾，原始實景照片並列於同一位置可切換查看。
+  步行時間與距離為 Google 地圖估算，僅供參考。學區及入學資格以學校招生簡章為準。
+  含車位戶別每位車位 60 萬元已含於總價，租用車位另行標示。坪數、價格以產權資料及現場說明為準。
+  <p style="margin:16px 0 0;text-align:center;font-weight:700;color:var(--ink);font-size:14px">永勳團隊製作</p>
+</footer>
+
+<div class="bar" id="bar"></div>
+
+<dialog id="call"><div class="dh"><h3>預約賞屋</h3><button class="x" id="cx" aria-label="關閉">×</button></div><div class="db"><p style="margin:0 0 10px;color:var(--soft)">按「撥打」直接打電話；如果手機沒有反應，請按「複製號碼」再到電話貼上。</p><div id="callp"></div></div></dialog>
+<dialog id="kmzd"><div class="dh"><h3>上學路線地圖</h3><div style="display:flex;gap:6px"><button class="x" data-z="-1" aria-label="縮小">−</button><button class="x" data-z="1" aria-label="放大">＋</button><button class="x" id="kmzx" aria-label="關閉">×</button></div></div><div class="kmzw" id="kmzw"></div></dialog>
+<dialog id="dlg"><div class="dh"><h3 id="dt"></h3><button class="x" id="dx" aria-label="關閉">×</button></div><div class="db" id="dbody"></div></dialog>
+
+<div id="team"><div class="band"><div class="wrap tw">
+  <div class="tintro">
+    <h2>香和・和寓學苑 賞屋網站</h2>
+    <p>這是給客人看的賞屋網站：用「一天的生活」帶客人看實景照片，再讓客人依預算挑戶別、試算月付。客人從你的連結進來，網站最下面的聯絡人就是你。</p>
+    <ol class="steps"><li>點下面<b>你的名字</b>，訊息會自動複製（已帶入你的連結和電話）</li><li>到 LINE <b>傳給客人</b></li></ol>
+  </div>
+  <img class="tshot" src="img/share-vertical.jpg" alt="分享圖：今年聖誕，在自己家過。香和・和寓學苑">
+</div>
+<div class="wrap"><h3 style="margin:28px 0 4px">點你的名字，複製訊息</h3><p style="margin:0;color:var(--soft);font-size:14px">會自動帶入你的專屬連結和電話</p>
+  <div class="tlist" id="tlist"></div>
+  <dialog id="tmsg"><div class="dh"><h3 id="tmsgh">✅ 已複製</h3><button class="x" id="tmsgx" aria-label="關閉">×</button></div><div class="db">
+   <p style="margin:0 0 8px"><b id="tmsgn"></b> 的訊息　<span id="tmsgs" style="color:var(--red)"></span></p>
+   <textarea id="tmsgt" readonly rows="8"></textarea>
+   <div class="acts" style="margin-top:12px"><a class="btn" href="https://line.me/R/" target="_blank" rel="noopener" style="flex:1;justify-content:center">打開 LINE 貼上</a><button class="btn ghost" id="tmsgc" style="flex:1;justify-content:center">關閉</button></div>
+  </div></dialog>
+  <p style="margin-top:24px"><button class="btn ghost" id="tclose">回到網站</button></p>
+</div></div></div>
+<div class="toast" id="toast"></div>
+<div id="door" hidden><div class="gw">
+  <p class="g1">有一份聖誕禮物要給你</p>
+  <button id="doorb" aria-label="拆開禮物">
+   <svg viewBox="0 0 220 220" width="220" height="220" aria-hidden="true">
+    <ellipse class="gsh" cx="110" cy="206" rx="78" ry="9" fill="rgba(120,40,20,.18)"/>
+    <g class="box"><rect x="38" y="92" width="144" height="110" rx="8" fill="#c8282e"/><rect x="38" y="92" width="144" height="18" fill="#a81f25"/><rect x="99" y="92" width="22" height="110" fill="#e2b45a"/><rect x="99" y="92" width="22" height="18" fill="#c99a40"/></g>
+    <g class="lid"><rect x="28" y="66" width="164" height="32" rx="7" fill="#d93a40"/><rect x="99" y="66" width="22" height="32" fill="#f0c66a"/>
+     <path d="M110 66 C88 30 56 40 70 58 C78 68 98 66 110 66Z M110 66 C132 30 164 40 150 58 C142 68 122 66 110 66Z" fill="#f0c66a" stroke="#c99a40" stroke-width="2"/><circle cx="110" cy="64" r="8" fill="#e2b45a"/></g>
+   </svg>
+   <span class="gt">點一下拆開 🎁</span>
+  </button>
+  <p class="g2">♪ 打開會有聖誕音樂</p>
+  <div class="cf" aria-hidden="true"></div>
+  <div class="gw2"><b>歡迎回家</b><span>香和・和寓學苑</span></div>
+ </div></div>
+<button id="mus" aria-pressed="false" aria-label="播放聖誕音樂"><span class="mi">♪</span><span class="ml">聖誕音樂</span></button>
+<div id="lineg" hidden><div class="lgbox">
+  <img src="img/share-vertical.jpg" alt="">
+  <h2>香和・和寓學苑</h2>
+  <p>用手機瀏覽器打開，看照片、撥電話都更順。</p>
+  <a class="btn" id="lgo" href="#" target="_blank" rel="noopener">點一下打開你的禮物🎁</a>
+  <p class="lgh">沒反應的話：點右上角「⋯」→ 選「用預設瀏覽器開啟」</p>
+  <button class="lgs" id="lgs">先在這裡看</button>
+</div></div>
+
+<script>
+{
+const SITE_URL='https://friendly-kulfi-9cd7a5.netlify.app/';
+const AGENTS=[
+ {id:'me',people:[{name:'陳姐姐',title:'陳永勳',legal:'陳永勳',phone:'0928-902-776',cert:'(105)登字第301195號',ph:'me'},{name:'林珍玉',title:'Ai行銷影音房仲',cert:'(108)登字第341128號',ph:'lzy'}],more:'https://portaly.cc/a886886',credit:'永勳團隊製作'},
+ {id:'guo',people:[{name:'郭星乃',title:'店長',phone:'0958-288-686',cert:'(108)登字第344933號',ph:'guo'}]},
+ {id:'su',people:[{name:'蘇信維',title:'業務經理',phone:'0925-220-335',cert:'(105)登字第306491號',ph:'su'}]},
+ {id:'lincy',people:[{name:'林宸伃',title:'業務經理',phone:'0958-628-268',cert:'(102)登字第258593號',ph:'lincy'}]},
+ {id:'zhuang',people:[{name:'莊致偉',title:'業務經理',phone:'0973-677-754',phone2:'0963-788-178',cert:'(104)登字第297043號',ph:'zhuang'}]},
+ {id:'chen',people:[{name:'陳怡婷',title:'業務襄理',phone:'0980-044-534',cert:'(110)登字第389484號',ph:'chen'}]},
+ {id:'lincyin',people:[{name:'林宸因',phone:'0989-755-743',cert:'(100)登字第173888號',ph:'lincyin'}]},
+ {id:'lai',people:[{name:'賴文彥',title:'經理',phone:'0912-590-546',cert:'(110)登字第397169號',ph:'lai'}]},
+ {id:'wu',people:[{name:'吳宗翰',phone:'0963-330-570',cert:'(101)登字第220160號',ph:'wu'}]},
+ {id:'zhengli',people:[{name:'鄭金堯',phone:'0925-111-106',cert:'(91)登字第019535號',ph:'zheng'},{name:'李惠卿',phone:'0932-265-035',cert:'(103)登字第275507號',ph:'li'}]}
+];
+const label=a=>a.people.map(x=>x.name).join('・');
+const SCENES=[
+ {h:'07:00',t:'第一道光，先照進主臥',p:'大窗朝外，早上不用鬧鐘，陽光會叫你起床。主臥是套房，自己的衛浴就在門邊。',img:'img/suite.jpg',st:'img/suite-st.jpg',parts:[{"f":"suite-0.png","x":32.6,"y":53.87,"w":5.25,"h":13.54},{"f":"char-mom.png","x":53.0,"y":48.99,"w":18.99,"h":29.01}]},
+ {h:'07:15',t:'兩套衛浴，早上不用排隊',p:'三房配雙衛，大人小孩各用各的。浴室有對外窗，乾濕分離。',img:'img/bath.jpg',st:'img/bath-st.jpg',parts:[{"f":"bath-0.png","x":6.6,"y":49.87,"w":3.8,"h":5.87},{"f":"bath-1.png","x":10.1,"y":49.6,"w":3.6,"h":6.0},{"f":"bath-2.png","x":13.2,"y":48.93,"w":3.9,"h":6.53},{"f":"bath-3.png","x":17.5,"y":45.33,"w":8.4,"h":9.87},{"f":"char-girl-brush.png","x":29.77,"y":59.12,"w":12.29,"h":40.61}]},
+ {h:'07:40',t:'孩子長大的路，都很短',p:'從幼兒園、國小、國中到實驗教育，學校都在走得到的距離。點下面的年齡，看看上學路。',warn:'※ 步行距離與時間為地圖估算，路線為示意。實際依路線與步行速度而異，學區及入學資格以主管機關與學校公告為準。',kidmap:true},
+ {h:'17:30',t:'陽台看山，等家人回來',p:'坐落冬山，遠方是山，近處是安靜的巷弄。陽台放兩張椅子剛剛好。',img:'img/balcony.jpg',st:'img/balcony-st.jpg',parts:[{"f":"balcony-0.png","x":41.16,"y":69.8,"w":13.4,"h":8.47},{"f":"char-couple.png","x":2.07,"y":52.12,"w":33.01,"h":47.88}]},
+ {h:'18:30',t:'廚房飄出晚餐的味道',p:'附整套廚具，搬進來第一天就能開伙。',img:'img/kitchen.jpg',st:'img/kitchen-st.jpg',parts:[{"f":"kitchen-0.png","x":66.3,"y":44.94,"w":6.63,"h":11.42},{"f":"kitchen-2.png","x":85.29,"y":51.1,"w":8.77,"h":10.13},{"f":"char-dad.png","x":0.69,"y":52.12,"w":31.91,"h":47.88},{"f":"char-mom-kitchen.png","x":34.53,"y":52.12,"w":32.39,"h":47.88}]},
+ {h:'20:30',t:'孩子的房間，窗外一片星空',p:'每間臥室都有對外窗。寫完功課抬頭，白天看得到樹和遠山，晚上看得到遠處的點點燈火。',img:'img/kidroom.jpg',st:'img/kidroom-st.jpg',parts:[{"f":"kidroom-0.png","x":84.6,"y":46.5,"w":15.4,"h":33.61},{"f":"kidroom-1.png","x":13.47,"y":59.85,"w":6.7,"h":9.94},{"f":"kidroom-2.png","x":45.58,"y":53.41,"w":12.09,"h":9.39},{"f":"kidroom-3.png","x":32.32,"y":47.15,"w":6.22,"h":11.05},{"f":"char-girl-bear.png","x":57.08,"y":47.46,"w":10.84,"h":21.27}]},
+ {h:'21:00',t:'今年的聖誕樹，就放這裡',p:'客廳接著大片落地窗。第一個在自己家過的聖誕節，值得一個好位置。',img:'img/living.jpg',st:'img/living-st.jpg',parts:[{"f":"living-0.png","x":59.53,"y":35.73,"w":13.12,"h":34.44},{"f":"living-1.png","x":45.23,"y":59.39,"w":8.29,"h":10.41},{"f":"char-family.png","x":22.79,"y":50.28,"w":37.98,"h":49.72}],xmas:true}
+];
+const UNITS=[
+ {u:'A2',f:2,type:'A',area:35.31,in:25.34,bal:2.79,pub:7.17,land:19.00,park:'1號車位',buy:true,price:970,dir:'西北'},
+ {u:'A3',f:3,type:'A',area:35.31,in:25.34,bal:2.79,pub:7.17,land:19.00,park:'2號車位',buy:true,price:980,dir:'西北'},
+ {u:'A4',f:4,type:'A',area:35.31,in:25.34,bal:2.79,pub:7.17,land:19.00,park:'3號車位',buy:true,price:998,dir:'西北'},
+ {u:'B2',f:2,type:'B',area:35.31,in:25.34,bal:2.79,pub:7.17,land:15.90,park:'租用',buy:false,price:910,dir:'西北'},
+ {u:'B3',f:3,type:'B',area:35.31,in:25.34,bal:2.79,pub:7.17,land:15.90,park:'租用',buy:false,price:920,dir:'西北'},
+ {u:'B5',f:5,type:'B',area:35.31,in:25.34,bal:2.79,pub:7.17,land:19.00,park:'4號車位',buy:true,price:1005,dir:'西北'},
+ {u:'C2',f:2,type:'C',area:30.51,in:22.24,bal:2.04,pub:6.23,land:13.80,park:'租用',buy:false,price:780,dir:'東南'},
+ {u:'C3',f:3,type:'C',area:30.51,in:22.24,bal:2.04,pub:6.23,land:13.80,park:'租用',buy:false,price:790,dir:'東南'}
+];
+const GAL={A:['a5','a1','a2','a3','a4','balcony'],B:['living','kitchen','b1','b4','b2','b3'],C:['c2','c1','c3','c5','c4','c6']};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* agent from hash */
+let agent=AGENTS[0];
+const fromHash=()=>{const m=location.hash.match(/^#agent-([a-z0-9-]+)$/);if(m){const a=AGENTS.find(x=>x.id===m[1]);if(a){agent=a;try{sessionStorage.setItem('ag',a.id)}catch(e){}}}else{try{const s=sessionStorage.getItem('ag');const a=AGENTS.find(x=>x.id===s);if(a)agent=a}catch(e){}}};
+const telOf=p=>'tel:'+p.replace(/-/g,'');
+const TT=self!==top?' target="_blank"':'';
+const renderAgent=()=>{
+  const P=agent.people;
+  $('#aname').innerHTML=P.map(x=>`<div class="pp">${x.ph?`<img src="img/ag/${x.ph}.jpg" alt="">`:''}<div><div class="nm">${esc(x.name)}${x.title?` <small>${esc(x.title)}</small>`:''}</div>${x.phone?`<div class="phone">${esc(x.phone)}${x.phone2?'・'+esc(x.phone2):''}</div>`:''}</div></div>`).join('');
+  $('#aphone').textContent='';
+  const line=agent.line?`<a class="btn" href="${esc(agent.line)}" target="_blank" rel="noopener">加 LINE 聊聊</a>`:'';
+  const C=P.filter(x=>x.phone);
+  $('#aacts').innerHTML=(C.length>1?`<button class="btn" data-call>預約賞屋・撥打電話</button>`:`<a class="btn" href="${telOf(C[0].phone)}" ${TT} data-tel>預約賞屋・撥打 ${esc(C[0].phone)}</a>`)+line+(agent.more?`<a class="btn ghost" href="${esc(agent.more)}" target="_blank" rel="noopener">更多好屋</a>`:'');
+  $('#alid').textContent=agent.lineId?'LINE ID：'+agent.lineId:'';
+  const P0=P.filter(x=>x.ph)[0]||P[0];
+  $('#bar').innerHTML=`<button class="bwho" data-call>${C[0].ph?`<img src="img/ag/${C[0].ph}.jpg" alt="">`:''}<span><b>${esc(C.map(x=>x.name).join('・'))}</b><br>${esc(C[0].phone)}${C.length>1?' 等':''}</span></button>${C.length>1?`<button class="btn" data-call>預約賞屋</button>`:`<a class="btn" href="${telOf(C[0].phone)}" ${TT} data-tel>預約賞屋</a>`}${agent.line?`<a class="btn ghost" href="${esc(agent.line)}" target="_blank" rel="noopener">LINE</a>`:''}`;
+  $('#callp').innerHTML=C.map(x=>`<div class="cp">${x.ph?`<img src="img/ag/${x.ph}.jpg" alt="">`:''}<div><b>${esc(x.name)}</b>${x.title?` <small>${esc(x.title)}</small>`:''}<div class="cnum">${esc(x.phone)}</div>${x.phone2?`<div class="cnum2">${esc(x.phone2)}</div>`:''}<div class="cact"><a class="btn" href="${telOf(x.phone)}" ${TT} data-tel>撥打</a><button class="btn ghost" data-copy="${esc(x.phone)}">複製號碼</button></div></div></div>`).join('')+(agent.line?`<a class="btn ghost" style="width:100%;justify-content:center;margin-top:6px" href="${esc(agent.line)}" target="_blank" rel="noopener">加 LINE 聊聊${agent.lineId?'（'+esc(agent.lineId)+'）':''}</a>`:'');
+  $('#certs').textContent='營業員：'+P.map(x=>(x.legal||x.name)+(x.cert?' '+x.cert:'')).join('；');
+};
+const route=()=>{fromHash();renderAgent();$('#team').classList.toggle('open',location.hash==='#team');if(location.hash==='#team')$('#lineg').hidden=true};
+
+/* scenes */
+const lights=()=>{let c='';for(let i=0;i<22;i++){const x=2+i*4.5,y=10+Math.sin(i*.9)*6+((i%2)?8:0);c+=`<circle cx="${x}%" cy="${y}" r="4.5" fill="${['#f5d27a','#fff3c4','#e8b45a'][i%3]}" style="animation-delay:${(i%5)*.4}s"/>`}return`<svg class="lights" aria-hidden="true">${c}</svg>`};
+const KM_HOME=[771,441];
+const KM=[{k:'k',lab:'3 歲|幼兒園',pts:[{n:'康軒幼兒園（私立）',x:868,y:470,r:[[830,510],[868,478]],d:'步行約 150 公尺',t:'約 2 分鐘'},{n:'冬山鄉立幼兒園',x:558,y:63,r:[[735,405],[690,368],[600,372],[482,383],[480,250],[479,150],[500,118],[545,110],[556,80]],d:'步行約 720 公尺',t:'約 10 分鐘'}]},
+ {k:'e',lab:'6 歲|國小',pts:[{n:'冬山國小',x:128,y:117,r:[[735,405],[690,368],[600,372],[482,383],[347,390],[266,400],[262,300],[267,190],[205,170],[150,135]],d:'步行約 1.2 公里',t:'約 16 分鐘'}]},
+ {k:'j',lab:'12 歲|國中',pts:[{n:'冬山國中',x:371,y:180,r:[[735,405],[690,368],[600,372],[482,383],[480,250],[479,190],[400,186]],d:'步行約 750 公尺',t:'約 11 分鐘'}]},
+ {k:'w',lab:'實驗教育|華德福',pts:[{n:'慈心華德福',x:692,y:705,r:[[830,510],[676,592],[688,640],[694,695]],d:'Google 步行路線 450 公尺',t:'約 6 分鐘'}]}];
+const KM_HTML=`<div class="phw"><div class="km"><img src="img/schools.jpg" alt="建案周邊學校地圖" loading="lazy"><svg id="kmsvg" viewBox="0 0 1009 808" aria-hidden="true"></svg><span class="kmc">地圖：Google</span><span class="kmz">🔍 點地圖放大</span></div>
+ <div class="kmt" role="group" aria-label="選擇年齡">${KM.map((g,i)=>`<button data-km="${i}" aria-pressed="${i===1}"><small>${g.lab.split('|')[0]}</small><br>${g.lab.split('|')[1]}</button>`).join('')}</div></div>`;
+const kmDraw=i=>{const g=KM[i],[hx,hy]=KM_HOME,svg=$('#kmsvg');if(!svg)return;
+  svg.innerHTML=g.pts.map((q,j)=>{const P=[[hx,hy],...q.r];let len=0;for(let k=1;k<P.length;k++)len+=Math.hypot(P[k][0]-P[k-1][0],P[k][1]-P[k-1][1]);len=Math.ceil(len);const D='M'+P.map(p=>p.join(' ')).join(' L');return`<path d="${D}" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="${len}" stroke-dashoffset="${len}" class="kml"/><path d="${D}" fill="none" stroke="#c8282e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="${len}" stroke-dashoffset="${len}" class="kml"/>
+    <circle cx="${q.x}" cy="${q.y}" r="34" fill="none" stroke="#c8282e" stroke-width="6" class="kmr"/>
+    <circle r="11" fill="#fff" stroke="#c8282e" stroke-width="5"><animateMotion dur="1.6s" fill="freeze" path="${D}"/></circle>`}).join('')+
+    `<g transform="translate(${hx} ${hy})"><circle r="30" fill="#c8282e" stroke="#fff" stroke-width="6"/><text y="11" text-anchor="middle" font-size="30" font-weight="700" fill="#fff">家</text></g>`;
+  $('#kminfo').innerHTML=g.pts.map(q=>`<div><b>${q.n}</b><span>${q.d}・${q.t}</span></div>`).join('');
+  document.querySelectorAll('[data-km]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.km==i))};
+$('#scenes').innerHTML=SCENES.map((s,i)=>`<article class="scene">
+  ${s.kidmap?KM_HTML:`<div class="phw"><div class="ph" id="ph${i}"${s.contain?' style="aspect-ratio:779/810"':''}><img src="${s.img}" alt="${esc(s.t)}（原始實景）" loading="lazy" ${s.contain?'style="object-fit:contain;background:#f3f4f6"':''}>${s.st?`<img class="st" src="${s.st}" alt="${esc(s.t)}（AI 佈置示意）" loading="lazy">`:''}${s.parts?`<div class="parts" aria-hidden="true">${s.parts.map((q,j)=>`<img src="img/parts/${q.f}" alt="" loading="lazy" style="left:${q.x}%;top:${q.y}%;width:${q.w}%;height:${q.h}%;animation-delay:${j*.14}s">`).join('')}</div>`:''}
+  ${s.st||s.contain?'':'<span class="note">佈置示意即將更新</span>'}</div>${s.contain?'':`<div class="sw" role="group" aria-label="切換照片"><button aria-pressed="true" data-ph="${i}" data-m="0">原始實景</button><button aria-pressed="false" data-ph="${i}" data-m="1" ${s.st?'':'disabled'}>✨ AI 佈置示意</button></div>`}</div>`}
+  <div><div class="hour">${s.h}</div><h3>${esc(s.t)}</h3><p>${esc(s.p)}</p>${s.kidmap?'<div id="kminfo" class="kmi"></div>':''}${s.warn?`<p style="font-size:13px">${esc(s.warn)}</p>`:''}${s.xmas?'<div class="facts"><span><b>公設</b> 約 20%</span><span><b>完工</b> 2026 年 7 月</span><span><b>格局</b> 3 房 2 廳 2 衛</span></div>':''}</div>
+</article>`).join('');
+kmDraw(1);document.addEventListener('click',e=>{const b=e.target.closest('[data-km]');if(b)kmDraw(+b.dataset.km)});
+{const zd=$('#kmzd'),zw=$('#kmzw');let z=1;
+ const setZ=v=>{const W=zw.clientWidth,H=zw.clientHeight,cover=Math.max(W,H*1009/808),contain=Math.min(W,H*1009/808);z=Math.max(contain/cover,Math.min(3,v));zw.style.setProperty('--w',Math.round(cover*z)+'px')};
+ addEventListener('resize',()=>{if(zd.open)setZ(z)});
+ document.addEventListener('click',e=>{const m=e.target.closest('#scenes .km');if(!m)return;const c=m.cloneNode(true);c.querySelector('svg')?.removeAttribute('id');zw.innerHTML='<div class="kmin"></div>';zw.firstChild.appendChild(c);zd.showModal();requestAnimationFrame(()=>{setZ(1);const [hx,hy]=KM_HOME;requestAnimationFrame(()=>{zw.scrollLeft=c.clientWidth*hx/1009-zw.clientWidth/2;zw.scrollTop=c.clientHeight*hy/808-zw.clientHeight/2})})});
+ zd.addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(b){const cx=(zw.scrollLeft+zw.clientWidth/2)/zw.scrollWidth,cy=(zw.scrollTop+zw.clientHeight/2)/zw.scrollHeight;setZ(z*(+b.dataset.z>0?1.4:1/1.4));requestAnimationFrame(()=>{zw.scrollLeft=cx*zw.scrollWidth-zw.clientWidth/2;zw.scrollTop=cy*zw.scrollHeight-zw.clientHeight/2})}if(e.target===zd)zd.close()});
+ $('#kmzx').addEventListener('click',()=>zd.close());}
+/* sfx: synthesized Christmas chimes and sleigh-bell jingles */
+try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+const SFX=(()=>{let ac=null,out=null;
+  const init=()=>{if(!ac){const C=window.AudioContext||window.webkitAudioContext;if(!C)return false;ac=new C();out=ac.createGain();out.gain.value=.55;out.connect(ac.destination)}if(ac.state!=='running')ac.resume();return true};
+  const bell=(f,t,v=.22,d=1.1)=>{[[1,v],[2.76,v*.35],[5.4,v*.12]].forEach(([m,a])=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f*m;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(a,t+.004);g.gain.exponentialRampToValueAtTime(.0004,t+d/m**.4);o.connect(g);g.connect(out);o.start(t);o.stop(t+d+.1)})};
+  const jingle=(t,v=.12)=>{const len=.12,b=ac.createBuffer(1,ac.sampleRate*len,ac.sampleRate),c=b.getChannelData(0);for(let i=0;i<c.length;i++)c[i]=(Math.random()*2-1)*(1-i/c.length)**2;
+    for(let k=0;k<3;k++){const n=ac.createBufferSource(),hp=ac.createBiquadFilter(),g=ac.createGain();n.buffer=b;hp.type='bandpass';hp.frequency.value=6500+k*1800;hp.Q.value=4;g.gain.value=v;n.connect(hp);hp.connect(g);g.connect(out);n.start(t+k*.035)}};
+  const P=[1046.5,1174.7,1318.5,1568,1760,2093,2349.3,2637];
+  return{
+    pop(i,t0){if(!init())return;const t=ac.currentTime+t0;bell(P[i%P.length],t);jingle(t,.08)},
+    hero(t0){if(!init())return;const t=ac.currentTime+t0;[784,987.8,1174.7,1568].forEach((f,k)=>bell(f,t+k*.07,.2,1.4));jingle(t,.14);jingle(t+.18,.1)},
+    click(){if(!init())return;const t=ac.currentTime;bell(1760,t,.12,.45);bell(2637,t+.05,.06,.35);jingle(t,.05)},
+    open(){if(!init())return;const t=ac.currentTime;jingle(t,.16);jingle(t+.08,.14);[523.25,659.25,783.99,1046.5,1318.5,1568,2093].forEach((f,k)=>bell(f,t+.12+k*.06,.18,1.5));jingle(t+.5,.12)},
+    tada(t0){if(!init())return;const t=ac.currentTime+t0;[1568,1975.5,2349.3,3136].forEach((f,k)=>bell(f,t+k*.05,.13,1.8));jingle(t+.05,.12)}
+  }})();
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ph]');if(!b||b.disabled)return;const ph=$('#ph'+b.dataset.ph),on=b.dataset.m==='1',sc=SCENES[+b.dataset.ph];clearTimeout(ph._t);ph.classList.remove('anim','full');ph.classList.toggle('on',on);
+  if(on){if(sc.parts){void ph.offsetWidth;ph.classList.add('anim');const quiet=matchMedia('(prefers-reduced-motion: reduce)').matches;
+      try{sc.parts.forEach((q,j)=>{const t=j*.14+.42;q.f.startsWith('char-')?SFX.hero(t):SFX.pop(j,t)});SFX.tada((950+sc.parts.length*140)/1000)}catch(err){}
+      ph._t=setTimeout(()=>ph.classList.add('full'),950+sc.parts.length*140)}else ph.classList.add('full')}document.querySelectorAll(`[data-ph="${b.dataset.ph}"]`).forEach(x=>x.setAttribute('aria-pressed',x===b))});
+
+/* finder */
+let park='any';
+const pay=(price,loan,rate,yrs)=>{const P=price*loan*1e4,r=rate/100/12,n=yrs*12;return r?P*r/(1-(1+r)**-n):P/n};
+const fmt=n=>Math.round(n).toLocaleString('zh-TW');
+const vals=()=>({bud:+$('#bud').value,loan:+$('#loan').value,rate:+$('#rate').value||2.5,yrs:+$('#yrs').value});
+const openF=new Set();
+const renderFind=()=>{
+  const v=vals();$('#budo').textContent=v.bud>=1100?'1,100 萬以上':fmt(v.bud)+' 萬';
+  const ok=u=>(u.price<=v.bud||v.bud>=1100)&&(park==='any'||(park==='buy'?u.buy:!u.buy));
+  const best=UNITS.filter(ok).sort((a,b)=>b.price-a.price)[0];
+  const card=u=>`<button class="unit${best&&u.u===best.u?' top':''}" data-u="${u.u}">
+    <span class="nm">${u.u}</span>
+    <span><b>${u.f} 樓・${u.area} 坪</b>${best&&u.u===best.u?'<span class="pick">最適合你</span>':''}<br><span class="meta">室內 ${u.in} 坪・${u.buy?'含'+u.park:'車位租用'}<br>月付約 <b style="white-space:nowrap">${fmt(pay(u.price,v.loan,v.rate,v.yrs))} 元</b></span></span>
+    <span class="pr">${fmt(u.price)} 萬<small>自備約 ${fmt(u.price*(1-v.loan))} 萬</small></span><span class="more">點一下看完整資料和照片 ›</span></button>`;
+  $('#res').innerHTML=[2,3,4,5].map(f=>{const all=UNITS.filter(u=>u.f===f).sort((a,b)=>a.price-b.price),m=all.filter(ok);
+    const lo=all[0].price,hi=all[all.length-1].price,hasBest=best&&best.f===f;
+    return `<details class="fl${m.length?'':' none'}" data-f="${f}"${openF.has(f)?' open':''}>
+      <summary><span class="fn">${f} 樓</span><span class="fi">${all.length} 戶・${lo===hi?fmt(lo):fmt(lo)+'–'+fmt(hi)} 萬${hasBest?'<span class="pick">推薦</span>':''}<br><small>${m.length?`符合條件 ${m.length} 戶`:'目前條件沒有符合'}</small></span><span class="chev" aria-hidden="true"></span></summary>
+      <div class="fu">${(m.length?m:all).map(card).join('')}${m.length?'':'<p class="fnote">以上為這層全部戶別，可調整預算或車位條件。</p>'}</div></details>`}).join('');
+  $('#res').querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{const f=+d.dataset.f;d.open?openF.add(f):openF.delete(f)}));
+};
+['bud','loan','rate','yrs'].forEach(id=>$('#'+id).addEventListener('input',renderFind));
+$('#park').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;park=b.dataset.v;$('#park').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderFind()});
+
+/* unit dialog */
+const dlg=$('#dlg');
+const openUnit=id=>{const u=UNITS.find(x=>x.u===id),v=vals(),g=GAL[u.type];
+  $('#dt').textContent=`${u.u}・香和路72巷${{A:13,B:15,C:17}[u.type]}號${u.f}樓`;
+  $('#dbody').innerHTML=`<div class="gal" id="gal">${g.map(k=>`<img src="img/${k}.jpg" alt="${u.type} 棟同格局實景" loading="lazy">`).join('')}</div>
+  <div class="galnav"><button data-g="-1" aria-label="上一張">‹</button><span>同格局實景照・原始未佈置</span><button data-g="1" aria-label="下一張">›</button></div>
+  <div class="two"><div><table class="spec"><tbody>
+   <tr><td>總價</td><td><b>${fmt(u.price)} 萬</b></td></tr><tr><td>參考單價</td><td>${(u.price/u.area).toFixed(2)} 萬／坪</td></tr>
+   <tr><td>權狀坪數</td><td>${u.area} 坪</td></tr><tr><td>室內</td><td>${u.in} 坪</td></tr><tr><td>陽台</td><td>${u.bal} 坪</td></tr><tr><td>共有</td><td>${u.pub} 坪</td></tr>
+   <tr><td>土地持分</td><td>${u.land.toFixed(2)} 坪</td></tr><tr><td>車位</td><td>${u.buy?esc(u.park)+'（含於總價）':'租用'}</td></tr><tr><td>朝向</td><td>${u.dir}</td></tr><tr><td>格局</td><td>3 房 2 廳 2 衛</td></tr></tbody></table>
+   <div class="pay">貸 ${v.loan*100} 成、${v.rate}%、${v.yrs} 年<br>月付約 <b>${fmt(pay(u.price,v.loan,v.rate,v.yrs))}</b> 元・自備約 ${fmt(u.price*(1-v.loan))} 萬</div></div>
+   <div><img class="plan" src="img/plan-${u.type.toLowerCase()}.jpg" alt="${u.type} 棟格局圖"><p style="font-size:13px;color:var(--soft)">${u.type} 棟格局圖</p></div></div>
+  <p style="margin-top:18px"><a class="btn" href="${telOf(agent.people.filter(x=>x.phone)[0].phone)}" ${TT} data-tel>預約看 ${u.u}・撥打電話</a></p>`;
+  dlg.showModal();$('#gal').scrollTo(0,0)};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(b)openUnit(b.dataset.u);const g=e.target.closest('[data-g]');if(g){const el=$('#gal');el.scrollBy({left:g.dataset.g*el.clientWidth,behavior:'smooth'})}const go=e.target.closest('[data-go]');if(go)document.getElementById(go.dataset.go).scrollIntoView()});
+$('#dx').addEventListener('click',()=>dlg.close());
+const cdl=$('#call');
+document.addEventListener('click',e=>{const t=e.target.closest('[data-tel]');if(!t)return;let left=false;const h=()=>{left=true};addEventListener('blur',h,{once:true});document.addEventListener('visibilitychange',h,{once:true});
+  setTimeout(()=>{if(!left&&!document.hidden){if(dlg.open)dlg.close();if(!cdl.open)cdl.showModal();toast('手機沒跳出撥號的話，請按「複製號碼」再到電話貼上')}},1500)});$('#cx').addEventListener('click',()=>cdl.close());cdl.addEventListener('click',e=>{if(e.target===cdl)cdl.close()});
+document.addEventListener('click',async e=>{if(e.target.closest('[data-call]')){if(dlg.open)dlg.close();cdl.showModal()}const c=e.target.closest('[data-copy]');if(c){try{await navigator.clipboard.writeText(c.dataset.copy);c.textContent='已複製 ✓';toast('號碼已複製，到電話貼上撥打')}catch(err){toast(c.dataset.copy)}}});
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+document.addEventListener('keydown',e=>{if(!dlg.open)return;const el=$('#gal');if(e.key==='ArrowRight')el.scrollBy({left:el.clientWidth,behavior:'smooth'});if(e.key==='ArrowLeft')el.scrollBy({left:-el.clientWidth,behavior:'smooth'})});
+
+/* team page */
+const base=()=>(SITE_URL||location.href.split('#')[0].split('?')[0])+'?openExternalBrowser=1';
+const toast=t=>{const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),2200)};
+$('#tlist').innerHTML=AGENTS.map(a=>`<button class="tbtn" data-ag="${a.id}"><span class="tph">${a.people.map(x=>x.ph?`<img src="img/ag/${x.ph}.jpg" alt="">`:'').join('')}</span><b>${a.people.map(x=>esc(x.name)).join('<br>')}</b><span>複製訊息</span></button>`).join('');
+const msgOf=(a,url)=>{const ph=a.people.filter(x=>x.phone).map(x=>`${x.name} ${x.phone}`).join('、');
+  return `今年聖誕，想不想在自己家過？🎄\n\n冬山香和路有一批新成屋，三房雙衛，已經完工可以直接入住。我做了一個小網站，滑一滑就能看到在這裡過一天的樣子，還能用預算算算看哪一間適合你。\n\n👉 ${url}\n\n我的電話：${ph} 😊`};
+$('#tlist').addEventListener('click',async e=>{const b=e.target.closest('[data-ag]');if(!b)return;const a=AGENTS.find(x=>x.id===b.dataset.ag),url=base()+'#agent-'+a.id,txt=msgOf(a,url);
+  const md=$('#tmsg');$('#tmsgt').value=txt;$('#tmsgn').textContent=label(a);
+  document.querySelectorAll('.tbtn').forEach(x=>{x.classList.remove('ok');x.querySelector('span:last-child').textContent='複製訊息'});
+  try{await navigator.clipboard.writeText(txt);b.classList.add('ok');b.querySelector('span:last-child').textContent='已複製 ✓';$('#tmsgh').textContent='✅ 已複製';$('#tmsgs').textContent='到 LINE 貼上就能傳給客人';if(!md.open)md.showModal()}
+  catch(err){$('#tmsgh').textContent='請手動複製';$('#tmsgs').textContent='這支手機不讓網頁自動複製，請長按下面文字全選複製';if(!md.open)md.showModal();$('#tmsgt').focus();$('#tmsgt').select()}});
+{const md=$('#tmsg');$('#tmsgx').addEventListener('click',()=>md.close());$('#tmsgc').addEventListener('click',()=>md.close());md.addEventListener('click',e=>{if(e.target===md)md.close()})}
+$('#tclose').addEventListener('click',()=>{location.hash='';$('#team').classList.remove('open')});
+
+/* snow */
+const sn=$('#snow');
+if(sn){const mk=()=>{const H=sn.clientHeight||700,n=Math.min(60,Math.round((sn.clientWidth||390)/8));let h='';
+  for(let i=0;i<n;i++){const r=(3+Math.random()*5).toFixed(1),d=(7+Math.random()*9).toFixed(1),dl=(-Math.random()*16).toFixed(1),x=(Math.random()*100).toFixed(1),dx=(Math.random()*60-30).toFixed(0);
+    h+=`<i style="left:${x}%;width:${r}px;height:${r}px;--dx:${dx}px;--fall:${H+20}px;animation-duration:${d}s;animation-delay:${dl}s"></i>`}
+  sn.innerHTML=h};mk();let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(mk,300)})}
+
+if(/ Line\//i.test(navigator.userAgent)&&location.hash!=='#team'){let ok=true;try{ok=sessionStorage.getItem('lgs')!=='1'}catch(e){}
+  if(ok){const ag=location.hash.startsWith('#agent-')?location.hash:'';$('#lgo').href=(SITE_URL||location.href.split('#')[0].split('?')[0])+'?openExternalBrowser=1'+ag;$('#lineg').hidden=false}}
+$('#lgs').addEventListener('click',()=>{$('#lineg').hidden=true;try{sessionStorage.setItem('lgs','1')}catch(e){}});
+
+/* music: Jingle Bells (1857, public domain) music box, pre-rendered; <audio> plays even with the iPhone silent switch on */
+{const au=new Audio('bgm.mp3');au.loop=true;au.preload='auto';au.volume=.7;au.setAttribute('playsinline','');
+ const btn=$('#mus');let userOff=false;
+ const ui=()=>{const on=!au.paused;btn.setAttribute('aria-pressed',on);btn.querySelector('.ml').textContent=on?'音樂播放中':'聖誕音樂'};
+ au.addEventListener('play',ui);au.addEventListener('pause',ui);
+ const play=()=>{const p=au.play();if(p&&p.catch)p.catch(()=>{})};
+ btn.addEventListener('click',e=>{e.stopPropagation();if(au.paused){userOff=false;play()}else{userOff=true;au.pause()}});
+ const first=e=>{if(userOff||!au.paused)return;if(e.target.closest&&e.target.closest('#mus'))return;play()};
+ ['touchend','click','keydown'].forEach(ev=>document.addEventListener(ev,first,true));
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&!au.paused){au.pause();au._resume=true}else if(!document.hidden&&au._resume){au._resume=false;play()}});
+ const door=$('#door');let seen=false;try{seen=sessionStorage.getItem('gift')==='1'}catch(e){}
+ const showDoor=()=>{if(seen||location.hash==='#team'||!$('#lineg').hidden)return;door.hidden=false};
+ const cols=['#c8282e','#e2b45a','#fff','#2f6b45','#f0c66a'];
+ $('.cf').innerHTML=Array.from({length:46},(_,i)=>{const a=Math.random()*Math.PI*2,d=120+Math.random()*190;return`<i style="background:${cols[i%5]};--x:${(Math.cos(a)*d).toFixed(0)}px;--y:${(Math.sin(a)*d-80).toFixed(0)}px;--r:${(Math.random()*720-360).toFixed(0)}deg;--dl:${(Math.random()*.15).toFixed(2)}s"></i>`}).join('');
+ $('#doorb').addEventListener('click',e=>{e.stopPropagation();if(door.classList.contains('open'))return;play();door.classList.add('open');try{SFX.open();SFX.tada(.75)}catch(err){}
+   try{sessionStorage.setItem('gift','1')}catch(err){}setTimeout(()=>door.classList.add('bye'),1900);setTimeout(()=>{door.hidden=true},2500)});
+ setTimeout(showDoor,150);
+ $('#lgs').addEventListener('click',()=>setTimeout(showDoor,50));
+ const tryAuto=au.play();if(tryAuto&&tryAuto.catch)tryAuto.catch(()=>{});}
+document.addEventListener('click',e=>{const el=e.target.closest('button,a,summary,[role=button]');if(!el)return;if(el.id==='doorb'||(el.dataset.ph!==undefined&&el.dataset.m==='1'))return;try{SFX.click()}catch(err){}},true);
+addEventListener('hashchange',route);
+route();renderFind();
+}
+</script>
+</body>
+</html>

@@ -242,6 +242,7 @@ footer{font-size:13px;color:var(--soft);padding:28px max(5vw,16px) 96px;max-widt
 .hmb a:active{background:var(--line)}
 #hmcall{margin-top:16px;justify-content:center;min-height:52px;font-size:18px}
 #team.open~#hb,#team.open~#hm{display:none}
+#find{scroll-margin-top:0}#find>.wrap{padding-top:30px}
 .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#8e1b22;color:#fff;padding:10px 18px;border-radius:99px;z-index:20;opacity:0;transition:opacity .3s;pointer-events:none}
 .toast.show{opacity:1}
 @media(max-width:760px){.hero{min-height:78svh}.hero .in{padding-bottom:28px}.scene{gap:14px;margin-bottom:44px}.hour{font-size:40px}.ph{border-radius:12px}.ctl{padding:16px}.acts .btn{flex:1 1 100%;justify-content:center}dialog{width:100vw;max-width:100vw;max-height:94svh;margin:auto 0 0;border-radius:18px 18px 0 0}.db{padding:14px}footer{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}.scene,.scene:nth-child(even){grid-template-columns:minmax(0,1fr)}.scene:nth-child(even) .phw{order:0}.find,.two,.agent{grid-template-columns:minmax(0,1fr)}.bar{display:flex}.unit{grid-template-columns:auto minmax(0,1fr)}.unit .pr{grid-column:1/-1;text-align:left;display:flex;align-items:baseline;gap:10px}.unit .pr small{display:inline}}
@@ -337,7 +338,7 @@ footer{font-size:13px;color:var(--soft);padding:28px max(5vw,16px) 96px;max-widt
 <button id="hb" aria-label="選單" aria-expanded="false"><span></span><span></span><span></span></button>
 <nav id="hm" aria-label="網站選單"><div class="hmb">
  <p class="hmt">香和・和寓學苑</p>
- <a href="#sc0" data-sc="0">🛏️ 主臥</a><a href="#sc1" data-sc="1">🛁 衛浴</a><a href="#sc3" data-sc="3">🌇 陽台</a><a href="#sc4" data-sc="4">🍳 廚房</a><a href="#sc6" data-sc="6">🎄 客廳</a><a href="#sc2" data-sc="2">🗺️ 孩子成長地圖</a>
+ <a href="#sc0" data-sc="0">🛏️ 主臥</a><a href="#sc1" data-sc="1">🛁 衛浴</a><a href="#sc3" data-sc="3">🌇 陽台</a><a href="#sc4" data-sc="4">🍳 廚房</a><a href="#sc6" data-sc="6">🎄 客廳</a><a href="#sc2" data-sc="2">🗺️ 孩子成長地圖</a><a href="#find" data-go2="find">🏠 選擇自己的家</a>
  <button class="btn" id="hmcall">📞 馬上預約賞屋</button>
 </div></nav>
 <div id="door" hidden><div class="gw">
@@ -580,6 +581,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('button,a,summar
 {const hb=$('#hb'),hm=$('#hm');const tog=o=>{hm.classList.toggle('open',o);hb.setAttribute('aria-expanded',o)};
  hb.addEventListener('click',()=>tog(!hm.classList.contains('open')));hm.addEventListener('click',e=>{if(e.target===hm)tog(false)});
  hm.querySelectorAll('[data-sc]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();tog(false);document.getElementById('sc'+a.dataset.sc).scrollIntoView({behavior:'smooth',block:'start'})}));
+ hm.querySelectorAll('[data-go2]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();tog(false);document.getElementById(a.dataset.go2).scrollIntoView({behavior:'smooth',block:'start'})}));
  $('#hmcall').addEventListener('click',()=>{tog(false);const t=document.querySelector('#bar [data-tel],#bar .btn[data-call]');if(t)t.click()});
  const hbv=()=>{hb.style.display=location.hash==='#team'?'none':''};addEventListener('hashchange',hbv);hbv();}
 addEventListener('hashchange',route);

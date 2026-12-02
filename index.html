@@ -497,7 +497,8 @@ document.addEventListener('keydown',e=>{if(!dlg.open)return;const el=$('#gal');i
 /* team page */
 const base=()=>(SITE_URL||location.href.split('#')[0].split('?')[0])+'?openExternalBrowser=1';
 const toast=t=>{const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),2200)};
-$('#tlist').innerHTML=AGENTS.map(a=>`<button class="tbtn" data-ag="${a.id}"><span class="tph">${a.people.map(x=>x.ph?`<img src="img/ag/${x.ph}.jpg" alt="">`:'').join('')}</span><b>${a.people.map(x=>esc(x.name)).join('<br>')}</b><span>複製訊息</span></button>`).join('');
+const TORDER=['guo','su','lincy','me','zhuang','zhengli','chen','lincyin','lai','wu'];
+$('#tlist').innerHTML=TORDER.map(id=>AGENTS.find(x=>x.id===id)).filter(Boolean).concat(AGENTS.filter(x=>!TORDER.includes(x.id))).map(a=>`<button class="tbtn" data-ag="${a.id}"><span class="tph">${a.people.map(x=>x.ph?`<img src="img/ag/${x.ph}.jpg" alt="">`:'').join('')}</span><b>${a.people.map(x=>esc(x.name)).join('<br>')}</b><span>複製訊息</span></button>`).join('');
 const msgOf=(a,url)=>{const ph=a.people.filter(x=>x.phone).map(x=>`${x.name} ${x.phone}`).join('、');
   return `今年聖誕，想不想在自己家過？🎄\n\n冬山香和路有一批新成屋，三房雙衛，已經完工可以直接入住。我做了一個小網站，滑一滑就能看到在這裡過一天的樣子，還能用預算算算看哪一間適合你。\n\n👉 ${url}\n\n我的電話：${ph} 😊`};
 $('#tlist').addEventListener('click',async e=>{const b=e.target.closest('[data-ag]');if(!b)return;const a=AGENTS.find(x=>x.id===b.dataset.ag),url=base()+'#agent-'+a.id,txt=msgOf(a,url);

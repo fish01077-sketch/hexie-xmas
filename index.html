@@ -499,7 +499,8 @@ const openUnit=id=>{const u=UNITS.find(x=>x.u===id),v=vals(),g=GAL[u.type];
    <tr><td>總價</td><td><b>${fmt(u.price)} 萬</b></td></tr><tr><td>參考單價</td><td>${(u.price/u.area).toFixed(2)} 萬／坪</td></tr>
    <tr><td>權狀坪數</td><td>${u.area} 坪</td></tr><tr><td>室內</td><td>${u.in} 坪</td></tr><tr><td>陽台</td><td>${u.bal} 坪</td></tr><tr><td>共有</td><td>${u.pub} 坪</td></tr>
    <tr><td>土地持分</td><td>${u.land.toFixed(2)} 坪</td></tr><tr><td>車位</td><td>${u.buy?esc(u.park)+'（含於總價）':'租用'}</td></tr><tr><td>朝向</td><td>${u.dir}</td></tr><tr><td>格局</td><td>3 房 2 廳 2 衛</td></tr></tbody></table>
-   <div class="pay">貸 ${v.loan*100} 成、${v.rate}%、${v.yrs} 年<br>月付約 <b>${fmt(pay(u.price,v.loan,v.rate,v.yrs))}</b> 元・自備約 ${fmt(u.price*(1-v.loan))} 萬</div></div>
+   <div class="pay">貸 ${+(v.loan*10).toFixed(1)} 成、${v.rate}%、${v.yrs} 年<br>月付約 <b>${fmt(pay(u.price,v.loan,v.rate,v.yrs))}</b> 元・自備約 ${fmt(u.price*(1-v.loan))} 萬</div></div>
+   <p style="font-size:13px;color:var(--ink);margin:10px 2px 14px;grid-column:1">月付為本息平均攤還試算，僅供參考；實際成數、利率與年限依銀行核貸為準。預設利率 2.5% 參考公股行庫一般首購房貸起跳利率。</p>
    <div><img class="plan" src="img/plan-${u.type.toLowerCase()}.jpg" alt="${u.type} 棟格局圖"><p style="font-size:13px;color:var(--soft)">${u.type} 棟格局圖</p></div></div>
   <p style="margin-top:18px"><a class="btn" href="${telOf(agent.people.filter(x=>x.phone)[0].phone)}" ${TT} data-tel>預約看 ${u.u}・撥打電話</a></p>`;
   dlg.showModal();$('#gal').scrollTo(0,0)};

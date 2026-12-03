@@ -243,6 +243,9 @@ footer{font-size:13px;color:var(--soft);padding:28px max(5vw,16px) 96px;max-widt
 #hmcall{margin-top:16px;justify-content:center;min-height:52px;font-size:18px}
 #team.open~#hb,#team.open~#hm{display:none}
 #find{scroll-margin-top:0}#find>.wrap{padding-top:30px}
+.bduo{flex:1 1 0;display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-size:13px;line-height:1.3;padding:4px 6px;border-radius:12px;background:color-mix(in srgb,var(--red) 7%,transparent)}
+.bduo img{width:38px;height:48px;border-radius:8px;object-fit:cover;object-position:top;flex:none}
+.bduo b{font-size:15px}.bduo span{white-space:nowrap;color:var(--red);font-weight:700}.bduo span b{color:var(--ink)}
 .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#8e1b22;color:#fff;padding:10px 18px;border-radius:99px;z-index:20;opacity:0;transition:opacity .3s;pointer-events:none}
 .toast.show{opacity:1}
 @media(max-width:760px){.hero{min-height:78svh}.hero .in{padding-bottom:28px}.scene{gap:14px;margin-bottom:44px}.hour{font-size:40px}.ph{border-radius:12px}.ctl{padding:16px}.acts .btn{flex:1 1 100%;justify-content:center}dialog{width:100vw;max-width:100vw;max-height:94svh;margin:auto 0 0;border-radius:18px 18px 0 0}.db{padding:14px}footer{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}.scene,.scene:nth-child(even){grid-template-columns:minmax(0,1fr)}.scene:nth-child(even) .phw{order:0}.find,.two,.agent{grid-template-columns:minmax(0,1fr)}.bar{display:flex}.unit{grid-template-columns:auto minmax(0,1fr)}.unit .pr{grid-column:1/-1;text-align:left;display:flex;align-items:baseline;gap:10px}.unit .pr small{display:inline}}
@@ -419,7 +422,7 @@ const renderAgent=()=>{
   $('#aacts').innerHTML=(C.length>1?`<button class="btn" data-call>預約賞屋・撥打電話</button>`:`<a class="btn" href="${telOf(C[0].phone)}" ${TT} data-tel>預約賞屋・撥打 ${esc(C[0].phone)}</a>`)+line+(agent.more?`<a class="btn ghost" href="${esc(agent.more)}" target="_blank" rel="noopener">更多好屋</a>`:'');
   $('#alid').textContent=agent.lineId?'LINE ID：'+agent.lineId:'';
   const P0=P.filter(x=>x.ph)[0]||P[0];
-  $('#bar').innerHTML=`<button class="bwho" data-call>${C[0].ph?`<img src="img/ag/${C[0].ph}.jpg" alt="">`:''}<span><b>${esc(C.map(x=>x.name).join('・'))}</b><br>${esc(C[0].phone)}${C.length>1?' 等':''}</span></button>${C.length>1?`<button class="btn" data-call>預約賞屋</button>`:`<a class="btn" href="${telOf(C[0].phone)}" ${TT} data-tel>預約賞屋</a>`}${agent.line?`<a class="btn ghost" href="${esc(agent.line)}" target="_blank" rel="noopener">LINE</a>`:''}`;
+  $('#bar').innerHTML=C.length>1?C.map(x=>`<a class="bduo" href="${telOf(x.phone)}"${TT} data-tel>${x.ph?`<img src="img/ag/${x.ph}.jpg" alt="">`:''}<span><b>${esc(x.name)}</b><br>${esc(x.phone)}</span></a>`).join(''):`<button class="bwho" data-call>${C[0].ph?`<img src="img/ag/${C[0].ph}.jpg" alt="">`:''}<span><b>${esc(C[0].name)}</b><br>${esc(C[0].phone)}</span></button><a class="btn" href="${telOf(C[0].phone)}"${TT} data-tel>預約賞屋</a>${agent.line?`<a class="btn ghost" href="${esc(agent.line)}" target="_blank" rel="noopener">LINE</a>`:''}`;
   $('#callp').innerHTML=C.map(x=>`<div class="cp">${x.ph?`<img src="img/ag/${x.ph}.jpg" alt="">`:''}<div><b>${esc(x.name)}</b>${x.title?` <small>${esc(x.title)}</small>`:''}<div class="cnum">${esc(x.phone)}</div>${x.phone2?`<div class="cnum2">${esc(x.phone2)}</div>`:''}<div class="cact"><a class="btn" href="${telOf(x.phone)}" ${TT} data-tel>撥打</a><button class="btn ghost" data-copy="${esc(x.phone)}">複製號碼</button></div></div></div>`).join('')+(agent.line?`<a class="btn ghost" style="width:100%;justify-content:center;margin-top:6px" href="${esc(agent.line)}" target="_blank" rel="noopener">加 LINE 聊聊${agent.lineId?'（'+esc(agent.lineId)+'）':''}</a>`:'');
   $('#certs').textContent='營業員：'+P.map(x=>(x.legal||x.name)+(x.cert?' '+x.cert:'')).join('；');
 };
@@ -538,7 +541,8 @@ const toast=t=>{const el=$('#toast');el.textContent=t;el.classList.add('show');c
 const TORDER=['guo','su','lincy','me','zhuang','zhengli','chen','lincyin','lai','wu'];
 $('#tlist').innerHTML=TORDER.map(id=>AGENTS.find(x=>x.id===id)).filter(Boolean).concat(AGENTS.filter(x=>!TORDER.includes(x.id))).map(a=>`<button class="tbtn" data-ag="${a.id}"><span class="tph">${a.people.map(x=>x.ph?`<img src="img/ag/${x.ph}.jpg" alt="">`:'').join('')}</span><b>${a.people.map(x=>esc(x.name)).join('<br>')}</b><span>複製訊息</span></button>`).join('');
 const msgOf=(a,url)=>{const ph=a.people.filter(x=>x.phone).map(x=>`${x.name} ${x.phone}`).join('、');
-  return `今年聖誕，想不想在自己家過？🎄\n\n冬山香和路有一批新成屋，三房雙衛，已經完工可以直接入住。我做了一個小網站，滑一滑就能看到在這裡過一天的樣子，看哪一間適合你~\n\n👉 ${url}\n\n我的電話：${ph} 😊`};
+  const P2=a.people.filter(x=>x.phone),tail=P2.length>1?P2.map(x=>`${x.name} ${x.phone}`).join('\n'):`我的電話：${ph} 😊`;
+  return `今年聖誕，想不想在自己家過？🎄\n\n冬山香和路有一批新成屋，三房雙衛，已經完工可以直接入住。我做了一個小網站，滑一滑就能看到在這裡過一天的樣子，看哪一間適合你~\n\n👉 ${url}\n\n${tail}`};
 $('#tlist').addEventListener('click',async e=>{const b=e.target.closest('[data-ag]');if(!b)return;const a=AGENTS.find(x=>x.id===b.dataset.ag),url=base()+'#agent-'+a.id,txt=msgOf(a,url);
   const md=$('#tmsg');$('#tmsgt').value=txt;$('#tmsgn').textContent=label(a);
   document.querySelectorAll('.tbtn').forEach(x=>{x.classList.remove('ok');x.querySelector('span:last-child').textContent='複製訊息'});

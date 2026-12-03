@@ -286,7 +286,7 @@ footer{font-size:13px;color:var(--soft);padding:28px max(5vw,16px) 96px;max-widt
       <div class="seg" id="park">
         <button data-v="any" aria-pressed="true">都可以</button>
         <button data-v="buy" aria-pressed="false">要買車位</button>
-        <button data-v="rent" aria-pressed="false">租車位就好</button>
+        <button data-v="rent" aria-pressed="false">低負擔總價</button>
       </div>
       <label for="loan">貸款成數</label>
       <select id="loan"><option value="0.7">七成</option><option value="0.75" selected>七五成</option><option value="0.8">八成</option></select>
@@ -317,7 +317,7 @@ footer{font-size:13px;color:var(--soft);padding:28px max(5vw,16px) 96px;max-widt
   <span id="certs"></span><br><br>
   照片皆為實景拍攝。標示「AI 佈置示意」者為虛擬佈置，僅供想像空間使用，交屋不含家具與裝飾，原始實景照片並列於同一位置可切換查看。
   步行時間與距離為 Google 地圖估算，僅供參考。學區及入學資格以學校招生簡章為準。
-  含車位戶別每位車位 60 萬元已含於總價，租用車位另行標示。坪數、價格以產權資料及現場說明為準。
+  含車位戶別每位車位 60 萬元已含於總價；未標示車位之戶別，總價不含車位。坪數、價格以產權資料及現場說明為準。
   <p style="margin:16px 0 0;text-align:center;font-weight:700;color:var(--ink);font-size:14px">永勳團隊製作</p>
 </footer>
 
@@ -405,11 +405,11 @@ const UNITS=[
  {u:'A2',f:2,type:'A',area:35.31,in:25.34,bal:2.79,pub:7.17,land:19.00,park:'1號車位',buy:true,price:970,dir:'西北'},
  {u:'A3',f:3,type:'A',area:35.31,in:25.34,bal:2.79,pub:7.17,land:19.00,park:'2號車位',buy:true,price:980,dir:'西北'},
  {u:'A4',f:4,type:'A',area:35.31,in:25.34,bal:2.79,pub:7.17,land:19.00,park:'3號車位',buy:true,price:998,dir:'西北'},
- {u:'B2',f:2,type:'B',area:35.31,in:25.34,bal:2.79,pub:7.17,land:15.90,park:'租用',buy:false,price:910,dir:'西北'},
- {u:'B3',f:3,type:'B',area:35.31,in:25.34,bal:2.79,pub:7.17,land:15.90,park:'租用',buy:false,price:920,dir:'西北'},
+ {u:'B2',f:2,type:'B',area:35.31,in:25.34,bal:2.79,pub:7.17,land:15.90,park:'不含',buy:false,price:910,dir:'西北'},
+ {u:'B3',f:3,type:'B',area:35.31,in:25.34,bal:2.79,pub:7.17,land:15.90,park:'不含',buy:false,price:920,dir:'西北'},
  {u:'B5',f:5,type:'B',area:35.31,in:25.34,bal:2.79,pub:7.17,land:19.00,park:'4號車位',buy:true,price:1005,dir:'西北'},
- {u:'C2',f:2,type:'C',area:30.51,in:22.24,bal:2.04,pub:6.23,land:13.80,park:'租用',buy:false,price:780,dir:'東南'},
- {u:'C3',f:3,type:'C',area:30.51,in:22.24,bal:2.04,pub:6.23,land:13.80,park:'租用',buy:false,price:790,dir:'東南'}
+ {u:'C2',f:2,type:'C',area:30.51,in:22.24,bal:2.04,pub:6.23,land:13.80,park:'不含',buy:false,price:780,dir:'東南'},
+ {u:'C3',f:3,type:'C',area:30.51,in:22.24,bal:2.04,pub:6.23,land:13.80,park:'不含',buy:false,price:790,dir:'東南'}
 ];
 const GAL={A:['a5','a1','a2','a3','a4','balcony'],B:['living','kitchen','b1','b4','b2','b3'],C:['c2','c1','c3','c5','c4','c6']};
 const $=s=>document.querySelector(s);
@@ -506,7 +506,7 @@ const renderFind=()=>{
   const best=UNITS.filter(ok).sort((a,b)=>b.price-a.price)[0];
   const card=u=>`<button class="unit${best&&u.u===best.u?' top':''}" data-u="${u.u}">
     <span class="nm">${u.u}</span>
-    <span><b>${u.f} 樓・${u.area} 坪</b>${best&&u.u===best.u?'<span class="pick">最適合你</span>':''}<br><span class="meta">室內 ${u.in} 坪・${u.buy?'含'+u.park:'車位租用'}<br>月付約 <b style="white-space:nowrap">${fmt(pay(u.price,v.loan,v.rate,v.yrs))} 元</b></span></span>
+    <span><b>${u.f} 樓・${u.area} 坪</b>${best&&u.u===best.u?'<span class="pick">最適合你</span>':''}<br><span class="meta">室內 ${u.in} 坪・${u.buy?'含'+u.park:'低負擔'}<br>月付約 <b style="white-space:nowrap">${fmt(pay(u.price,v.loan,v.rate,v.yrs))} 元</b></span></span>
     <span class="pr">${fmt(u.price)} 萬<small>自備約 ${fmt(u.price*(1-v.loan))} 萬</small></span><span class="more">點一下看完整資料和照片 ›</span></button>`;
   $('#res').innerHTML=[2,3,4,5].map(f=>{const all=UNITS.filter(u=>u.f===f).sort((a,b)=>a.price-b.price),m=all.filter(ok);
     const lo=all[0].price,hi=all[all.length-1].price,hasBest=best&&best.f===f;
@@ -527,7 +527,7 @@ const openUnit=id=>{const u=UNITS.find(x=>x.u===id),v=vals(),g=GAL[u.type];
   <div class="two"><div><table class="spec"><tbody>
    <tr><td>總價</td><td><b>${fmt(u.price)} 萬</b></td></tr><tr><td>參考單價</td><td>${(u.price/u.area).toFixed(2)} 萬／坪</td></tr>
    <tr><td>權狀坪數</td><td>${u.area} 坪</td></tr><tr><td>室內</td><td>${u.in} 坪</td></tr><tr><td>陽台</td><td>${u.bal} 坪</td></tr><tr><td>共有</td><td>${u.pub} 坪</td></tr>
-   <tr><td>土地持分</td><td>${u.land.toFixed(2)} 坪</td></tr><tr><td>車位</td><td>${u.buy?esc(u.park)+'（含於總價）':'租用'}</td></tr><tr><td>朝向</td><td>${u.dir}</td></tr><tr><td>格局</td><td>3 房 2 廳 2 衛</td></tr></tbody></table>
+   <tr><td>土地持分</td><td>${u.land.toFixed(2)} 坪</td></tr><tr><td>車位</td><td>${u.buy?esc(u.park)+'（含於總價）':'不含（總價不含車位）'}</td></tr><tr><td>朝向</td><td>${u.dir}</td></tr><tr><td>格局</td><td>3 房 2 廳 2 衛</td></tr></tbody></table>
    <div class="pay">貸 ${+(v.loan*10).toFixed(1)} 成、${v.rate}%、${v.yrs} 年<br>月付約 <b>${fmt(pay(u.price,v.loan,v.rate,v.yrs))}</b> 元・自備約 ${fmt(u.price*(1-v.loan))} 萬</div></div>
    <p style="font-size:13px;color:var(--ink);margin:10px 2px 14px;grid-column:1">月付為本息平均攤還試算，僅供參考；實際成數、利率與年限依銀行核貸為準。預設利率 2.5% 參考公股行庫一般首購房貸起跳利率。</p>
    <div><img class="plan" src="img/plan-${u.type.toLowerCase()}.jpg" alt="${u.type} 棟格局圖"><p style="font-size:13px;color:var(--soft)">${u.type} 棟格局圖</p></div></div>

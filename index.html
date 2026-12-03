@@ -503,7 +503,7 @@ const openF=new Set();
 const renderFind=()=>{
   const v=vals();$('#budo').textContent=v.bud>=1100?'1,100 萬以上':fmt(v.bud)+' 萬';
   const ok=u=>(u.price<=v.bud||v.bud>=1100)&&(park==='any'||(park==='buy'?u.buy:!u.buy));
-  const best=UNITS.filter(ok).sort((a,b)=>b.price-a.price)[0];
+  const c3=UNITS.find(u=>u.u==='C3'),best=c3&&ok(c3)?c3:UNITS.filter(ok).sort((a,b)=>b.price-a.price)[0];
   const card=u=>`<button class="unit${best&&u.u===best.u?' top':''}" data-u="${u.u}">
     <span class="nm">${u.u}</span>
     <span><b>${u.f} 樓・${u.area} 坪</b>${best&&u.u===best.u?'<span class="pick">最適合你</span>':''}<br><span class="meta">室內 ${u.in} 坪・${u.buy?'含'+u.park:'低負擔'}<br>月付約 <b style="white-space:nowrap">${fmt(pay(u.price,v.loan,v.rate,v.yrs))} 元</b></span></span>

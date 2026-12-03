@@ -114,7 +114,7 @@ dialog::backdrop{background:rgba(40,16,10,.7)}
 .x{border:0;background:var(--line);color:var(--ink);width:44px;height:44px;border-radius:99px;font-size:22px}
 .db{padding:20px}
 .gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:12px}
-.gal img{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
+.gal img{background:var(--line);flex:0 0 100%;scroll-snap-align:start;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
 .galnav{display:flex;justify-content:space-between;align-items:center;margin:8px 0 18px;font-size:14px;color:var(--soft)}
 .galnav button{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:99px;min-width:44px;min-height:40px}
 .spec{width:100%;border-collapse:collapse;font-size:15px}
@@ -522,7 +522,7 @@ $('#park').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 const dlg=$('#dlg');
 const openUnit=id=>{const u=UNITS.find(x=>x.u===id),v=vals(),g=GAL[u.type];
   $('#dt').textContent=`${u.u}・香和路72巷${{A:13,B:15,C:17}[u.type]}號${u.f}樓`;
-  $('#dbody').innerHTML=`<div class="gal" id="gal">${g.map(k=>`<img src="img/${k}.jpg" alt="${u.type} 棟同格局實景" loading="lazy">`).join('')}</div>
+  $('#dbody').innerHTML=`<div class="gal" id="gal">${g.map(k=>`<img src="img/${k}.jpg" alt="${u.type} 棟同格局實景" decoding="async" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=this.src.split('?')[0]+'?r='+Date.now()}">`).join('')}</div>
   <div class="galnav"><button data-g="-1" aria-label="上一張">‹</button><span>同格局實景照・原始未佈置</span><button data-g="1" aria-label="下一張">›</button></div>
   <div class="two"><div><table class="spec"><tbody>
    <tr><td>總價</td><td><b>${fmt(u.price)} 萬</b></td></tr><tr><td>參考單價</td><td>${(u.price/u.area).toFixed(2)} 萬／坪</td></tr>
@@ -595,6 +595,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('button,a,summar
  hm.querySelectorAll('[data-go2]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();tog(false);document.getElementById(a.dataset.go2).scrollIntoView({behavior:'smooth',block:'start'})}));
  $('#hmcall').addEventListener('click',()=>{tog(false);const t=document.querySelector('#bar [data-tel],#bar .btn[data-call]');if(t)t.click()});
  const hbv=()=>{hb.style.display=location.hash==='#team'?'none':''};addEventListener('hashchange',hbv);hbv();}
+setTimeout(()=>{Object.values(GAL).flat().concat(['plan-a','plan-b','plan-c']).forEach(k=>{const i=new Image();i.src='img/'+k+'.jpg'})},2500);
 addEventListener('hashchange',route);
 route();renderFind();
 }

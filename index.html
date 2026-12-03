@@ -499,7 +499,7 @@ let park='any';
 const pay=(price,loan,rate,yrs)=>{const P=price*loan*1e4,r=rate/100/12,n=yrs*12;return r?P*r/(1-(1+r)**-n):P/n};
 const fmt=n=>Math.round(n).toLocaleString('zh-TW');
 const vals=()=>({bud:+$('#bud').value,loan:+$('#loan').value,rate:+$('#rate').value||2.5,yrs:+$('#yrs').value});
-const openF=new Set();
+const openF=new Set([3]);
 const renderFind=()=>{
   const v=vals();$('#budo').textContent=v.bud>=1100?'1,100 萬以上':fmt(v.bud)+' 萬';
   const ok=u=>(u.price<=v.bud||v.bud>=1100)&&(park==='any'||(park==='buy'?u.buy:!u.buy));
